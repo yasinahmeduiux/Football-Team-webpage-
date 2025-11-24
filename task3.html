@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Portfolio & Catalog</title>
+    <style>
+        /* --- Task 1: Modern Styling & Variables --- */
+        :root {
+            --primary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; }
+        
+        /* Layout Helpers */
+        section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        h2 { text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- Task 4: Carousel Banner --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');
+            height: 60vh; background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+        .hero h1 { font-size: 3.5rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .cta-btn {
+            margin-top: 20px; padding: 15px 30px; background: var(--accent); color: white;
+            border: none; font-size: 1.1rem; border-radius: 30px; cursor: pointer; transition: 0.3s;
+        }
+        .cta-btn:hover { background: #c0392b; transform: scale(1.05); }
+
+        /* --- Task 3: Football Team (Cards & Grid) --- */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        
+        .player-card {
+            background: white; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow);
+            transition: transform 0.3s; border: 1px solid #eee;
+        }
+        .player-card:hover { transform: translateY(-10px); }
+        .player-img { height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; color: #666; }
+        .player-info { padding: 20px; }
+        .tag { background: var(--primary); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; }
+
+        /* --- Task 5: Product Catalog (Filters & Badges) --- */
+        .catalog-container { display: flex; gap: 30px; }
+        .filters { flex: 1; background: var(--light); padding: 20px; border-radius: 10px; height: fit-content; }
+        .products { flex: 3; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        
+        .product-card { background: white; padding: 15px; border-radius: 8px; box-shadow: var(--shadow); position: relative; }
+        .badge { position: absolute; top: 10px; right: 10px; background: var(--accent); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+        
+        /* Modal for Product Preview */
+        .info-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .info-content { background: white; padding: 40px; border-radius: 10px; width: 50%; text-align: center; position: relative; }
+        .close { position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; }
+
+        /* Footer */
+        footer { background: var(--primary); color: white; text-align: center; padding: 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Modern Web Solutions</h1>
+        <p>Design. Develop. Deploy.</p>
+        <button class="cta-btn" onclick="openModal()">Get Started</button>
+    </div>
+
+    <section>
+        <h2>Our Football Squad</h2>
+        <div class="team-grid">
+            <div class="player-card">
+                <div class="player-img">
+                    <img src="https://placehold.co/300x200/2c3e50/FFF?text=Messi" alt="Player" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="player-info">
+                    <h3>Lionel Messi</h3>
+                    <span class="tag">Forward</span>
+                    <p><strong>Club:</strong> Inter Miami</p>
+                    <p><strong>Country:</strong> Argentina</p>
+                </div>
+            </div>
+            <div class="player-card">
+                <div class="player-img">
+                    <img src="https://placehold.co/300x200/e74c3c/FFF?text=Ronaldo" alt="Player" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="player-info">
+                    <h3>C. Ronaldo</h3>
+                    <span class="tag">Striker</span>
+                    <p><strong>Club:</strong> Al Nassr</p>
+                    <p><strong>Country:</strong> Portugal</p>
+                </div>
+            </div>
+            <div class="player-card">
+                <div class="player-img">
+                    <img src="https://placehold.co/300x200/27ae60/FFF?text=Neymar" alt="Player" style="width:100%; height:100%; object-fit:cover;">
+                </div>
+                <div class="player-info">
+                    <h3>Neymar Jr</h3>
+                    <span class="tag">Winger</span>
+                    <p><strong>Club:</strong> Al Hilal</p>
+                    <p><strong>Country:</strong> Brazil</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #fff;">
+        <h2>Product Catalog</h2>
+        <div class="catalog-container">
+            <div class="filters">
+                <h3>Filter By</h3>
+                <label><input type="checkbox"> Electronics</label><br>
+                <label><input type="checkbox"> Clothing</label><br>
+                <br>
+                <button style="width:100%; padding:5px;">Apply Filters</button>
+            </div>
+
+            <div class="products">
+                <div class="product-card">
+                    <div class="badge">New</div>
+                    <h3>Wireless Headphones</h3>
+                    <p>$199.00</p>
+                    <button onclick="openModal()">Quick View</button>
+                </div>
+                <div class="product-card">
+                    <div class="badge" style="background:orange">Sale</div>
+                    <h3>Smart Watch</h3>
+                    <p>$249.00</p>
+                    <button onclick="openModal()">Quick View</button>
+                </div>
+                <div class="product-card">
+                    <h3>Gaming Laptop</h3>
+                    <p>$1299.00</p>
+                    <button onclick="openModal()">Quick View</button>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button>&laquo; Prev</button> 
+            <button>1</button> <button>2</button> <button>3</button> 
+            <button>Next &raquo;</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Modern Portfolio. All rights reserved.</p>
+    </footer>
+
+    <div class="info-modal" id="mainModal">
+        <div class="info-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Product Details</h2>
+            <p>Here is where the extended details, specific descriptions, or call-to-action forms would appear for the selected item.</p>
+            <button class="cta-btn" onclick="closeModal()">Close Window</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('mainModal');
+
+        function openModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Close if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
